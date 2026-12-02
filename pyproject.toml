@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cf-packing-audit"
+version = "0.1.0"
+description = "Metadata-only compatibility checks before concatenating raw NetCDF shards"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["netcdf", "climate", "cf", "packing", "validation"]
+dependencies = ["netCDF4>=1.7.2", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8", "ruff>=0.11", "twine>=6"]
+
+[project.urls]
+Repository = "https://github.com/go165/cf-packing-audit"
+Issues = "https://github.com/go165/cf-packing-audit/issues"
+
+[project.scripts]
+cf-packing-audit = "cf_packing_audit._cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "single"
